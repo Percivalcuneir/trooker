@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dino Parcels</title>
+<style>
+:root{--bg:#1b1730;--sf:#2a2347;--sf2:#382f5c;--tx:#fff4e6;--mu:#b3a8d6;--ac:#7ee8b0;--pk:#ff8fb8;--yl:#ffd86b;--ok:#7ee8b0;--wr:#ffd86b;--er:#ff7a8a;--ln:#4a3f7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:700 14px/1.4 "Courier New",ui-monospace,monospace}
+body{min-height:100vh;padding:20px 20px 100px;max-width:640px;margin:auto}
+h1{font-size:24px;margin:0;color:var(--yl)}h2{font-size:17px;margin:0 0 12px;color:var(--pk)}
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.mascot svg{display:block}
+.bub{background:var(--tx);color:var(--bg);padding:6px 10px;margin-top:6px;font-size:12px;box-shadow:0 -3px 0 0 var(--tx),0 3px 0 0 var(--tx),-3px 0 0 0 var(--tx),3px 0 0 0 var(--tx)}
+.px,.stat,.card,.chip,.btn,input,select,.note,.map{box-shadow:0 -3px 0 0 var(--ln),0 3px 0 0 var(--ln),-3px 0 0 0 var(--ln),3px 0 0 0 var(--ln)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 3px 20px}
+.stat{background:var(--sf);padding:12px}
+.stat b{font-size:26px;display:block;color:var(--ac)}.stat span{color:var(--mu);font-size:12px;font-weight:400}
+.stat.hot b{color:var(--pk)}.stat.warn b{color:var(--yl)}
+.stat.wide{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}
+input,select{width:calc(100% - 6px);margin:0 3px 14px;background:var(--sf);color:var(--tx);border:0;padding:12px;font:inherit;border-radius:0}
+.chips{display:flex;gap:10px;overflow-x:auto;margin:0 3px 14px;padding:4px 4px 6px}
+.chip{flex:none;background:var(--sf);border:0;color:var(--mu);padding:7px 12px;font:inherit;font-size:12px}
+.chip.on{background:var(--pk);color:var(--bg);box-shadow:0 -3px 0 0 var(--pk),0 3px 0 0 var(--pk),-3px 0 0 0 var(--pk),3px 0 0 0 var(--pk)}
+.card{background:var(--sf);padding:12px;margin:0 3px 16px;display:flex;gap:12px}
+.card:active{background:var(--sf2)}
+.pic{width:56px;height:56px;background:var(--sf2);flex:none;object-fit:cover;display:grid;place-items:center;font-size:26px}
+.card .m{min-width:0;flex:1}.card .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--yl)}
+.sub{color:var(--mu);font-size:12px;margin-top:2px;font-weight:400}
+.badge{display:inline-block;padding:2px 8px;font-size:12px;margin-top:6px;background:var(--sf2);color:var(--tx)}
+.b-out{background:var(--pk);color:var(--bg)}.b-delivered{background:var(--ac);color:var(--bg)}.b-problem{background:var(--er);color:var(--bg)}
+.fab{position:fixed;right:22px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:56px;height:56px;background:var(--yl);color:var(--bg);border:0;font:700 32px "Courier New",monospace;box-shadow:0 -4px 0 0 var(--bg),0 4px 0 0 #b8943a,-4px 0 0 0 var(--bg),4px 0 0 0 var(--bg)}
+.btn{background:var(--ac);color:var(--bg);border:0;padding:12px;font:inherit;width:calc(100% - 6px);margin:0 3px 14px;border-radius:0;box-shadow:0 -3px 0 0 var(--ac),0 3px 0 0 var(--ac),-3px 0 0 0 var(--ac),3px 0 0 0 var(--ac)}
+.btn.g{background:var(--sf2);color:var(--tx);box-shadow:0 -3px 0 0 var(--ln),0 3px 0 0 var(--ln),-3px 0 0 0 var(--ln),3px 0 0 0 var(--ln)}
+.btn.d{background:var(--sf);color:var(--er);box-shadow:0 -3px 0 0 var(--er),0 3px 0 0 var(--er),-3px 0 0 0 var(--er),3px 0 0 0 var(--er)}
+.back{background:none;border:0;color:var(--mu);font:inherit;padding:6px 0;margin-bottom:8px}
+.map{display:block;width:calc(100% - 6px);margin:6px 3px 8px;background:#231d3d}
+.bob{animation:bob 1s steps(2) infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.tl{border-left:4px solid var(--ln);margin:12px 0 16px 8px;padding-left:18px}
+.ev{position:relative;margin-bottom:14px}
+.ev:before{content:"";position:absolute;left:-26px;top:3px;width:10px;height:10px;background:var(--ln)}
+.ev:first-child:before{background:var(--yl)}
+.empty{color:var(--mu);text-align:center;padding:28px 12px;font-weight:400}
+.note{background:var(--sf);padding:10px 12px;color:var(--mu);font-size:12px;margin:0 3px 16px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="app"></div>
+<script>
+const ST={placed:'Order placed',preparing:'Seller preparing parcel',shipped:'Parcel shipped',sorting:'At sorting facility',left:'Departed sorting facility',hub:'At local delivery hub',out:'Out for delivery',delivered:'Delivered',problem:'Problem / delayed'};
+const CR={spx:{n:'SPX Express',u:'https://spx.ph/track'},jt:{n:'J&T Express',u:'https://www.jtexpress.ph/'},flash:{n:'Flash Express',u:'https://www.flashexpress.ph/'},other:{n:'Other',u:''}};
+const TRANSIT=['shipped','sorting','left','hub'];
+let P=[];try{P=JSON.parse(localStorage.getItem('parcels')||'[]')}catch(e){}
+let S={v:'list',id:null,q:'',cf:'all',sf:'all',arch:false};
+const save=()=>{try{localStorage.setItem('parcels',JSON.stringify(P))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>t?new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const last=p=>p.events.length?p.events[0]:null;
+const stat=p=>last(p)?last(p).s:'placed';
+const stale=p=>{if(p.arch||stat(p)==='delivered')return false;const l=last(p);return (Date.now()-(l?l.t:p.added))>5*864e5};
+const attn=p=>!p.arch&&(stat(p)==='problem'||stale(p));
+const bcls=s=>s==='out'?'b-out':s==='delivered'?'b-delivered':s==='problem'?'b-problem':'';
+async function notify(title,body,id){try{const L=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(L){const r=await L.requestPermissions();if(r.display==='granted')await L.schedule({notifications:[{id,title,body,schedule:{at:new Date(Date.now()+1500)}}]})}else if('Notification' in window){if(Notification.permission!=='granted')await Notification.requestPermission();if(Notification.permission==='granted')new Notification(title,{body})}}catch(e){}}
+async function scheduleReminders(){try{const L=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!L)return;const pend=await L.getPending();if(pend.notifications.length)await L.cancel(pend);const hrs=+(localStorage.getItem('remh')||0);if(!hrs)return;const r=await L.requestPermissions();if(r.display!=='granted')return;const act=P.filter(p=>!p.arch&&stat(p)!=='delivered');if(!act.length)return;await L.schedule({notifications:[{id:1,title:'Check your parcels',body:act.length+' active parcel'+(act.length>1?'s':'')+' to check',schedule:{at:new Date(Date.now()+hrs*36e5),every:hrs>=24?'day':undefined,allowWhileIdle:true}}]})}catch(e){}}
+function openCourier(p){const c=CR[p.c];try{navigator.clipboard.writeText(p.tn)}catch(e){}let u=c.u;if(p.c==='spx')u='https://spx.ph/track?'+encodeURIComponent(p.tn);if(!u){alert('No tracking page for this courier. Tracking number copied.');return}window.open(u,'_blank')}
+const SP=["......gggg....",".....gggggg...",".....gkgggg...",".....ggggggpg.","g....gggggg...","gg...ggggg....","ggg.ggggggg...",".ggggggggggg..","..gggwwwwggg..","...ggwwwwgg...","....gg..gg....","....dd..dd...."];
+const COL={g:'#7ee8b0',d:'#4fb88a',w:'#fff4e6',k:'#1b1730',p:'#ff8fb8'};
+function dr(){let r='';SP.forEach((row,y)=>[...row].forEach((c,x)=>{if(COL[c])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${COL[c]}"/>`}));return r}
+function dino(s){return `<svg viewBox="0 0 14 12" width="${14*s}" height="${12*s}" shape-rendering="crispEdges">${dr()}</svg>`}
+function mood(){const l=P.filter(p=>!p.arch),o=l.filter(p=>stat(p)==='out').length,a=l.filter(p=>stat(p)!=='delivered').length;if(!P.length)return 'Roar! Add your first parcel.';if(o)return o+' parcel'+(o>1?'s are':' is')+' out for delivery!';return a?'Watching '+a+' parcel'+(a>1?'s':'')+'.':'All caught up. Nap time.'}
+const STG=['placed','preparing','shipped','sorting','left','hub','out','delivered'];
+const SL=['Placed','Packing','Shipped','Sorting','Left','Hub','Out','Home'];
+const XY=[[40,56],[120,56],[200,56],[280,56],[280,156],[200,156],[120,156],[40,156]];
+function mapSvg(p){const ev=p.events.find(e=>STG.includes(e.s));const i=ev?STG.indexOf(ev.s):-1;const prob=stat(p)==='problem';
+let t='<svg viewBox="0 0 320 210" class="map" shape-rendering="crispEdges">';
+t+='<rect x="20" y="100" width="8" height="8" fill="#4fb88a"/><rect x="24" y="92" width="8" height="8" fill="#7ee8b0"/><rect x="250" y="104" width="8" height="8" fill="#ff8fb8"/><rect x="150" y="190" width="10" height="6" fill="#4a3f7a"/><rect x="230" y="12" width="24" height="6" fill="#382f5c"/><rect x="236" y="6" width="12" height="6" fill="#382f5c"/>';
+t+='<polyline points="'+XY.map(a=>a.join(',')).join(' ')+'" fill="none" stroke="#4a3f7a" stroke-width="6" stroke-dasharray="8 8"/>';
+if(i>0)t+='<polyline points="'+XY.slice(0,i+1).map(a=>a.join(',')).join(' ')+'" fill="none" stroke="#ffd86b" stroke-width="6" stroke-dasharray="8 8"/>';
+XY.forEach(([x,y],k)=>{const r=k<=i;t+=`<rect x="${x-11}" y="${y-11}" width="22" height="22" fill="${r?'#ffd86b':'#382f5c'}" stroke="${r?'#b8943a':'#4a3f7a'}" stroke-width="3"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-family="Courier New,monospace" font-weight="700" fill="${r?'#1b1730':'#b3a8d6'}">${k+1}</text><text x="${x}" y="${y+28}" text-anchor="middle" font-size="9" font-family="Courier New,monospace" font-weight="700" fill="#b3a8d6">${SL[k]}</text>`});
+if(i>=0){const [x,y]=XY[i],fl=i>=4;t+=`<g transform="translate(${x-21},${y-52})"><g class="bob"><g transform="${fl?'translate(42,0) scale(-3,3)':'scale(3)'}">${dr()}</g></g></g>`;if(prob)t+=`<text x="${x+24}" y="${y-44}" font-size="18" font-family="Courier New,monospace" font-weight="700" fill="#ff7a8a">!</text>`}
+else t+='<text x="160" y="108" text-anchor="middle" font-size="11" font-family="Courier New,monospace" font-weight="700" fill="#b3a8d6">Log an update to hatch your dino</text>';
+return t+'</svg><div class="sub" style="margin:0 3px 14px">The dino sits at the latest stage you logged. It is not live courier location.</div>'}
+function render(){const a=$('#app');a.innerHTML=S.v==='list'?vList():S.v==='detail'?vDetail():vForm()}
+function vList(){const live=P.filter(p=>!p.arch);const cnt=f=>live.filter(f).length;
+let L=P.filter(p=>!!p.arch===S.arch);
+if(S.q){const q=S.q.toLowerCase();L=L.filter(p=>(p.name+p.tn+(CR[p.c]||{}).n).toLowerCase().includes(q))}
+if(S.cf!=='all')L=L.filter(p=>p.c===S.cf);
+if(S.sf!=='all')L=L.filter(p=>S.sf==='transit'?TRANSIT.includes(stat(p)):stat(p)===S.sf);
+const chip=(k,v,l,cur)=>`<button class="chip ${cur===v?'on':''}" onclick="S.${k}='${v}';render()">${l}</button>`;
+return `<div class="hdr"><div class="mascot">${dino(5)}</div><div><h1>Dino Parcels</h1><div class="bub">${mood()}</div></div></div>
+<div class="stats"><div class="stat wide"><div><b>${cnt(p=>stat(p)!=='delivered')}</b><span>Active orders</span></div><div style="text-align:right"><b style="color:var(--ok)">${cnt(p=>stat(p)==='delivered')}</b><span>Delivered</span></div></div>
+<div class="stat"><b>${cnt(p=>TRANSIT.includes(stat(p)))}</b><span>In transit</span></div>
+<div class="stat hot"><b>${cnt(p=>stat(p)==='out')}</b><span>Out for delivery</span></div>
+<div class="stat warn wide"><div><b>${cnt(attn)}</b><span>Need attention (problem or no update in 5 days)</span></div></div></div>
+<input placeholder="Search name, tracking number, courier" value="${esc(S.q)}" oninput="S.q=this.value;render();const i=$('input');i.focus();i.setSelectionRange(99,99)">
+<div class="chips">${chip('arch',false,'Active',S.arch)}${chip('arch',true,'Archived',S.arch)}${chip('cf','all','All couriers',S.cf)}${Object.keys(CR).map(k=>chip('cf',k,CR[k].n,S.cf)).join('')}</div>
+<div class="chips">${chip('sf','all','Any status',S.sf)}${chip('sf','transit','In transit',S.sf)}${chip('sf','out','Out for delivery',S.sf)}${chip('sf','delivered','Delivered',S.sf)}${chip('sf','problem','Problem',S.sf)}</div>
+${L.length?L.map(card).join(''):`<div class="empty">${P.length?'No parcels match.':'No parcels yet. Tap + and add a tracking number from your Shopee order.'}</div>`}
+<button class="fab" onclick="S.v='form';S.id=null;render()" aria-label="Add parcel">+</button>`}
+function card(p){const s=stat(p),l=last(p);return `<div class="card" onclick="S.v='detail';S.id='${p.id}';render()">${p.img?`<img class="pic" src="${esc(p.img)}" onerror="this.outerHTML='<div class=pic>🦖</div>'">`:`<div class="pic">${dino(3)}</div>`}
+<div class="m"><div class="n">${esc(p.name)}</div><div class="sub">${esc(CR[p.c].n)} · ${esc(p.tn)}</div>
+<span class="badge ${bcls(s)}">${ST[s]}</span>
+<div class="sub">${p.eta?'Estimated: '+esc(p.eta)+' · ':''}${l?'Updated '+fmt(l.t):'No updates logged'}</div></div></div>`}
+function vDetail(){const p=P.find(x=>x.id===S.id);if(!p){S.v='list';return vList()}const s=stat(p);
+return `<button class="back" onclick="S.v='list';render()">← Back</button>
+<h2>${esc(p.name)}</h2><div class="sub">${esc(CR[p.c].n)} · ${esc(p.tn)}</div>
+<div class="sub">${p.eta?'Estimated delivery: '+esc(p.eta):''}</div>
+${p.loc||last(p)&&last(p).l?`<div class="sub">Latest known location: ${esc((last(p)&&last(p).l)||p.loc)}</div>`:''}
+<div style="margin:12px 0"><span class="badge ${bcls(s)}">${ST[s]}</span></div>
+${mapSvg(p)}
+<button class="btn" onclick="openCourier(S.p=P.find(x=>x.id==='${p.id}'))">Open ${esc(CR[p.c].n)} tracking page</button>
+<div class="note">Copy what the courier page shows into the log below. This app only shows events you add, so nothing is made up.</div>
+<select id="es">${Object.keys(ST).map(k=>`<option value="${k}" ${k===s?'selected':''}>${ST[k]}</option>`).join('')}</select>
+<input id="el" placeholder="Location (optional)"><button class="btn g" onclick="addEv('${p.id}')">Log update</button>
+<h2 style="margin-top:18px">Tracking history</h2>
+${p.events.length?`<div class="tl">${p.events.map((e,i)=>`<div class="ev"><b>${ST[e.s]}</b><div class="sub">${fmt(e.t)}${e.l?' · '+esc(e.l):''} <a href="#" style="color:var(--mu)" onclick="delEv('${p.id}',${i});return false">remove</a></div></div>`).join('')}</div>`:'<div class="empty">No updates logged yet.</div>'}
+<button class="btn g" onclick="S.v='form';render()">Edit parcel</button>
+<button class="btn g" onclick="arch('${p.id}')">${p.arch?'Unarchive':'Archive'}</button>
+<button class="btn d" onclick="del('${p.id}')">Delete parcel</button>`}
+function vForm(){const p=S.id?P.find(x=>x.id===S.id):{};const rh=localStorage.getItem('remh')||0;
+return `<button class="back" onclick="S.v='${S.id?'detail':'list'}';render()">← Back</button><h2>${S.id?'Edit parcel':'Add parcel'}</h2>
+<input id="fn" placeholder="Product name" value="${esc(p.name||'')}">
+<input id="ft" placeholder="Tracking number" value="${esc(p.tn||'')}">
+<select id="fc">${Object.keys(CR).map(k=>`<option value="${k}" ${p.c===k?'selected':''}>${CR[k].n}</option>`).join('')}</select>
+<input id="fe" placeholder="Estimated delivery (e.g. Dec 3 – Dec 5)" value="${esc(p.eta||'')}">
+<input id="fi" placeholder="Product image link (optional)" value="${esc(p.img||'')}">
+<button class="btn" onclick="saveForm()">Save parcel</button>
+${S.id?'':`<h2 style="margin-top:20px">Reminders</h2><div class="note">The app can't check couriers in the background. It can remind you to check your active parcels.</div>
+<select onchange="localStorage.setItem('remh',this.value);scheduleReminders()"><option value="0" ${rh==0?'selected':''}>No reminders</option><option value="6" ${rh==6?'selected':''}>Every 6 hours</option><option value="12" ${rh==12?'selected':''}>Every 12 hours</option><option value="24" ${rh==24?'selected':''}>Once a day</option></select>`}`}
+function saveForm(){const name=$('#fn').value.trim(),tn=$('#ft').value.trim();if(!name||!tn){alert('Add a product name and tracking number.');return}
+const d={name,tn,c:$('#fc').value,eta:$('#fe').value.trim(),img:$('#fi').value.trim()};
+if(S.id){Object.assign(P.find(x=>x.id===S.id),d);S.v='detail'}else{const id=Date.now().toString(36);P.unshift({id,...d,added:Date.now(),events:[],arch:false});S.id=id;S.v='detail'}
+save();scheduleReminders();render()}
+function addEv(id){const p=P.find(x=>x.id===id),s=$('#es').value;p.events.unshift({s,t:Date.now(),l:$('#el').value.trim()});save();
+if(s==='out')notify('Out for delivery',p.name+' is out for delivery',Math.floor(Math.random()*1e5)+10);
+if(s==='delivered'){notify('Delivered',p.name+' was delivered',Math.floor(Math.random()*1e5)+10);p.arch=false}
+scheduleReminders();render()}
+function delEv(id,i){P.find(x=>x.id===id).events.splice(i,1);save();render()}
+function arch(id){const p=P.find(x=>x.id===id);p.arch=!p.arch;save();S.v='list';render()}
+function del(id){if(confirm('Delete this parcel and its history?')){P=P.filter(x=>x.id!==id);save();S.v='list';render()}}
+document.addEventListener('backbutton',()=>{if(S.v!=='list'){S.v='list';render()}});
+render();scheduleReminders();
+</script></body></html>
